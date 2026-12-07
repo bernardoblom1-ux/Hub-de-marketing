@@ -1,0 +1,27 @@
+# Lista fechada: só o Hub de Materiais vai para o Git.
+/*
+!/.gitignore
+!/README.md
+!/DESIGN.md
+!/package.json
+!/package-lock.json
+!/hub-materiais-cla.html
+!/preview-local.html
+!/painel-links.html
+
+!/scripts/
+/scripts/*
+!/scripts/render-preview.cjs
+!/scripts/preparar-hubspot.cjs
+!/scripts/verificar-hub.cjs
+!/scripts/verificar-marca.cjs
+!/scripts/importar-fundacao.cjs
+!/scripts/importar-marca.mjs
+
+!/assets/
+/assets/*
+!/assets/login/
+
+# Pasta de deploy: template e instruções; os materiais ficam fora (repo público)
+!/HubSpot/
+/HubSpot/file-manager/hub-materiais/materiais/

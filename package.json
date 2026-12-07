@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "nunjucks": "^3.2.4",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.65.0"
+  }
+}

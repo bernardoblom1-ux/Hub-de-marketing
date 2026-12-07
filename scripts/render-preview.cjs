@@ -1,0 +1,16 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const nunjucks = require('nunjucks');
+const root = path.resolve(__dirname, '..');
+let source = fs.readFileSync(path.join(root, 'hub-materiais-cla.html'), 'utf8');
+source = source.replace(/({% set materiais = )(\[[\s\S]*?\])( %})/, (_, a, json, b) => a + JSON.stringify(JSON.parse(json).map(m => ({...m, url: m.url || m.arquivo_local || ''}))) + b);
+source = source.replace(/{% do (.*?)\.append\((.*?)\) %}/g, '{% set ignored = $1.push($2) %}');
+const env = new nunjucks.Environment(null, { autoescape: false });
+env.addFilter('escape_attr', env.getFilter('escape'));
+env.addFilter('split', (s, sep) => String(s).split(sep));
+env.addFilter('selectattr', (items, key, op, value) => items.filter(item => item[key] === value));
+env.addFilter('sort', (items, reverse, caseSensitive, key) => [...items].sort((a,b) => { a=key?a[key]:a; b=key?b[key]:b; return (a<b?-1:a>b?1:0)*(reverse?-1:1); }));
+const html = env.renderString(source, { request_contact: {is_logged_in:false, contact:{}}, standard_header_includes:'', standard_footer_includes:'' });
+if (html.includes('{%')) throw new Error('Template não renderizado');
+fs.writeFileSync(path.join(root, 'preview-local.html'), html);
+console.log('Prévia local gerada a partir do catálogo principal.');
