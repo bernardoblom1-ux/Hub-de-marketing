@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/preview-local.html
+!/index.html
 !/assets/
 /assets/*
 !/assets/login/
